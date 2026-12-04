@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FznBoosting | Valorant Elo Boost</title>
-<meta name="description" content="FznBoosting ile Valorant rankını hızlı ve güvenle yükselt. Elo boost, duo boost ve win boost hizmetleri. WhatsApp'tan hemen yaz.">
+<title>FznBoosting - Valorant EloBoost ve DuoBoost Hizmetleri</title>
+<meta name="description" content="FznBoosting ile Valorant rankını hızlı ve güvenle yükselt. Elo boost, duo boost ve kişisel koçluk hizmetleri. WhatsApp'tan hemen yaz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ nav ul a:hover::after{width:100%}
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes lit{0%,11%{background:var(--y);border-color:var(--y);box-shadow:0 0 30px rgba(255,214,10,.5)}12%,100%{background:var(--k2);border-color:var(--k3);box-shadow:none}}
 .ladder div:nth-child(n) em{transition:color .3s}
-.ladder img{position:absolute;bottom:100%;left:50%;margin:0 0 8px -28px;width:56px;height:56px;object-fit:contain;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both,act 9s infinite;animation-delay:calc(var(--n)*.08s + .5s),calc(var(--n)*1s)}
+.ladder img,.ladder>div>svg{position:absolute;bottom:100%;left:50%;margin:0 0 8px -28px;width:56px;height:56px;object-fit:contain;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both,act 9s infinite;animation-delay:calc(var(--n)*.08s + .5s),calc(var(--n)*1s)}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.3)}}
 @keyframes act{0%,11%{transform:translateY(-14px) scale(1.5);filter:drop-shadow(0 0 16px rgba(255,214,10,.95)) brightness(1.15)}14%,100%{transform:none;filter:grayscale(.75) brightness(.75)}}
 .cap{margin-top:14px;color:var(--g);font-size:.9rem;text-align:center}
@@ -152,9 +152,23 @@ nav ul a:hover::after{width:100%}
 .final .btn{background:#000;color:var(--y);font-size:1.1rem}
 .final .btn::before{background:linear-gradient(100deg,transparent,rgba(255,214,10,.4),transparent)}
 
-footer{padding:34px 0;border-top:1px solid var(--k3);color:var(--g);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a:hover{color:var(--y)}
+
+/* footer */
+.ft{position:relative;overflow:hidden;border-top:1px solid var(--k3);padding:64px 0 36px;color:var(--g)}
+.ft .wrap{position:relative;z-index:2}
+.ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.ftbrand p{max-width:34ch;margin-top:14px}
+.ft h4{font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:500;color:var(--g);margin-bottom:14px}
+.ft .col a{display:block;color:var(--w);padding:3px 0;transition:color .25s,transform .25s}
+.ft .col a:hover,.ftc a:hover{color:var(--y)}
+.ft .col a:hover{transform:translateX(4px)}
+.ftrow{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--k3);font-size:.9rem}
+.ftc{display:flex;align-items:center;gap:12px}
+.ftc a{display:inline-flex;align-items:center;gap:8px;color:var(--w);transition:color .25s}
+.ftc svg{width:18px;height:18px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hmwrap{display:flex;justify-content:center;padding-top:34px}
+.hm img{height:56px;width:auto;display:block;transition:opacity .3s,transform .3s}
+.hm:hover img{opacity:.75;transform:scale(1.05)}
 
 /* floating whatsapp */
 .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:bob 2.6s ease-in-out infinite}
@@ -175,9 +189,11 @@ footer a:hover{color:var(--y)}
  nav ul{display:none}
  .hero .wrap,.grid,.res,.steps,.rgrid{grid-template-columns:1fr}
  .ladder{height:330px;gap:4px}
- .ladder img{width:36px;height:36px;margin-left:-18px}
+ .ladder img,.ladder>div>svg{width:36px;height:36px;margin-left:-18px}
  .ladder em{display:none}
  section{padding:70px 0}
+ .ftgrid{grid-template-columns:1fr}
+ .ftrow{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -215,15 +231,15 @@ footer a:hover{color:var(--y)}
   </div>
   <div aria-hidden="true">
    <div class="ladder">
-    <div style="--n:1"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/3/largeicon.png" alt="" width="56" height="56"><em>IRON</em></div>
-    <div style="--n:2"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/6/largeicon.png" alt="" width="56" height="56"><em>BRONZE</em></div>
-    <div style="--n:3"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/9/largeicon.png" alt="" width="56" height="56"><em>SILVER</em></div>
-    <div style="--n:4"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/12/largeicon.png" alt="" width="56" height="56"><em>GOLD</em></div>
-    <div style="--n:5"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" alt="" width="56" height="56"><em>PLATINUM</em></div>
-    <div style="--n:6"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/18/largeicon.png" alt="" width="56" height="56"><em>DIAMOND</em></div>
-    <div style="--n:7"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="" width="56" height="56"><em>ASCENDANT</em></div>
-    <div style="--n:8"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/24/largeicon.png" alt="" width="56" height="56"><em>IMMORTAL</em></div>
-    <div style="--n:9"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/27/largeicon.png" alt="" width="56" height="56"><em>RADIANT</em></div>
+    <div style="--n:1"><img src="logos/ranks/iron-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/3/largeicon.png" alt="Iron 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>IRON</em></div>
+    <div style="--n:2"><img src="logos/ranks/bronze-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/6/largeicon.png" alt="Bronze 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>BRONZE</em></div>
+    <div style="--n:3"><img src="logos/ranks/silver-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/9/largeicon.png" alt="Silver 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>SILVER</em></div>
+    <div style="--n:4"><img src="logos/ranks/gold-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/12/largeicon.png" alt="Gold 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>GOLD</em></div>
+    <div style="--n:5"><img src="logos/ranks/platinum-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" alt="Platinum 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>PLATINUM</em></div>
+    <div style="--n:6"><img src="logos/ranks/diamond-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/18/largeicon.png" alt="Diamond 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>DIAMOND</em></div>
+    <div style="--n:7"><img src="logos/ranks/ascendant-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="Ascendant 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>ASCENDANT</em></div>
+    <div style="--n:8"><img src="logos/ranks/immortal-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/24/largeicon.png" alt="Immortal 1" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>IMMORTAL</em></div>
+    <div style="--n:9"><img src="logos/ranks/radiant.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/27/largeicon.png" alt="Radiant" width="56" height="56" referrerpolicy="no-referrer" onerror="rf(this)"><em>RADIANT</em></div>
    </div>
    <p class="cap">Her basamak bir rank. Sıradaki sen ol.</p>
   </div>
@@ -231,8 +247,8 @@ footer a:hover{color:var(--y)}
 </section>
 
 <div class="band" aria-hidden="true"><div>
- <span>ELO BOOST</span><span>DUO BOOST</span><span>WIN BOOST</span><span>HIZLI TESLİM</span><span>7/24 İLETİŞİM</span>
- <span>ELO BOOST</span><span>DUO BOOST</span><span>WIN BOOST</span><span>HIZLI TESLİM</span><span>7/24 İLETİŞİM</span>
+ <span>ELO BOOST</span><span>DUO BOOST</span><span>KİŞİSEL KOÇLUK</span><span>HIZLI TESLİM</span><span>7/24 İLETİŞİM</span>
+ <span>ELO BOOST</span><span>DUO BOOST</span><span>KİŞİSEL KOÇLUK</span><span>HIZLI TESLİM</span><span>7/24 İLETİŞİM</span>
 </div></div>
 
 <section id="hizmetler">
@@ -242,7 +258,7 @@ footer a:hover{color:var(--y)}
   <div class="grid">
    <article class="card rv"><div class="ico">⬆</div><h3>Elo Boost</h3><p>Mevcut rankını ve hedefini söyle. Booster hesabında oynar, hedef rank'a kadar yükseltir.</p><a href="https://wa.me/905550080736" target="_blank" rel="noopener">Teklif iste</a></article>
    <article class="card rv"><div class="ico">⚔</div><h3>Duo Boost</h3><p>Boosterla birlikte oyna. Takımı o taşırken sen kendi hesabında rank kasarsın.</p><a href="https://wa.me/905550080736" target="_blank" rel="noopener">Teklif iste</a></article>
-   <article class="card rv"><div class="ico">★</div><h3>Win Boost</h3><p>Belirli sayıda galibiyet hedefle. Maç maç ilerlemeyi takip et.</p><a href="https://wa.me/905550080736" target="_blank" rel="noopener">Teklif iste</a></article>
+   <article class="card rv"><div class="ico">🎯</div><h3>Kişisel Koçluk</h3><p>Deneyimli bir oyuncuyla birebir çalış. Oyununu birlikte analiz edin, hatalarını düzeltin.</p><a href="https://wa.me/905550080736" target="_blank" rel="noopener">Bilgi al</a></article>
   </div>
  </div>
 </section>
@@ -281,12 +297,12 @@ footer a:hover{color:var(--y)}
   <h2 class="rv">Müşteri yorumları</h2>
   <p class="lead rv">Instagram mesajları ve platform değerlendirmelerinden.</p>
   <div class="rgrid">
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/10/largeicon.png" width="52" height="52" alt="Silver 2" loading="lazy"><small>Silver 2</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/14/largeicon.png" width="52" height="52" alt="Gold 3" loading="lazy"><small>Gold 3</small></span></div><p>Çok başarılı bir işlem oldu. Ekip harika oyun deneyimini gösterdi, her şey sorunsuz ilerledi. Teşekkürler.</p><footer><b>Göktuğ Uğur P.</b><small>Instagram Yorumu</small></footer></article>
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/6/largeicon.png" width="52" height="52" alt="Bronze 1" loading="lazy"><small>Bronze 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/20/largeicon.png" width="52" height="52" alt="Diamond 3" loading="lazy"><small>Diamond 3</small></span></div><p>Beni 4 günde Bronze'dan Diamond 3'e çıkardı. Kral adam, yeteneğini kazanca çevirmiş, param da sonuna kadar helal olsun dostum.</p><footer><b>Tunahan Ö.</b><small>Instagram Yorumu</small></footer></article>
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/12/largeicon.png" width="52" height="52" alt="Gold 1" loading="lazy"><small>Gold 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/16/largeicon.png" width="52" height="52" alt="Platinum 2" loading="lazy"><small>Platinum 2</small></span></div><p>Şu ana kadar gördüğümün en iyilerinden. Her zaman soru sorup iletişime geçebilirsiniz. Ayrıca işlerinde gerçekten iyiler. Çok teşekkür ederim.</p><footer><b>Ali C.</b><small>Instagram Yorumu</small></footer></article>
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" width="52" height="52" alt="Platinum 1" loading="lazy"><small>Platinum 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/18/largeicon.png" width="52" height="52" alt="Diamond 1" loading="lazy"><small>Diamond 1</small></span></div><p>Çok kibar, çok iyi. Eline emeğine sağlık, gönül rahatlığıyla alışveriş yapabilirsiniz. Hızlıca bitiriyor, teşekkür ederim.</p><footer><b>Ebubekir T.</b><small>Gamesatış Yorumu</small></footer></article>
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" width="52" height="52" alt="Platinum 1" loading="lazy"><small>Platinum 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/17/largeicon.png" width="52" height="52" alt="Platinum 3" loading="lazy"><small>Platinum 3</small></span></div><p>4 saat içinde Plat 1'den Plat 3'e boost yaptı. Gerçekten çok iyi, neredeyse her maç MVP oldu. Gerçekten tavsiye ediyorum.</p><footer><b>Durmuş A.</b><small>Gamesatış Yorumu</small></footer></article>
-   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/14/largeicon.png" width="52" height="52" alt="Gold 3" loading="lazy"><small>Gold 3</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/16/largeicon.png" width="52" height="52" alt="Platinum 2" loading="lazy"><small>Platinum 2</small></span></div><p>Aşırı samimi birisi. Duo paketi aldım, tek başına tüm takımı sırtlayıp götürebiliyor. 4 el üst üste bela attı.</p><footer><b>Eren Y.</b><small>Gamesatış Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/silver-2.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/10/largeicon.png" width="52" height="52" alt="Silver 2" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Silver 2</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/gold-3.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/14/largeicon.png" width="52" height="52" alt="Gold 3" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Gold 3</small></span></div><p>Çok başarılı bir işlem oldu. Ekip harika oyun deneyimini gösterdi, her şey sorunsuz ilerledi. Teşekkürler.</p><footer><b>Göktuğ Uğur P.</b><small>Instagram Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/bronze-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/6/largeicon.png" width="52" height="52" alt="Bronze 1" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Bronze 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/diamond-3.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/20/largeicon.png" width="52" height="52" alt="Diamond 3" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Diamond 3</small></span></div><p>Beni 4 günde Bronze'dan Diamond 3'e çıkardı. Kral adam, yeteneğini kazanca çevirmiş, param da sonuna kadar helal olsun dostum.</p><footer><b>Tunahan Ö.</b><small>Instagram Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/gold-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/12/largeicon.png" width="52" height="52" alt="Gold 1" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Gold 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/platinum-2.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/16/largeicon.png" width="52" height="52" alt="Platinum 2" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Platinum 2</small></span></div><p>Şu ana kadar gördüğümün en iyilerinden. Her zaman soru sorup iletişime geçebilirsiniz. Ayrıca işlerinde gerçekten iyiler. Çok teşekkür ederim.</p><footer><b>Ali C.</b><small>Instagram Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/platinum-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" width="52" height="52" alt="Platinum 1" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Platinum 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/diamond-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/18/largeicon.png" width="52" height="52" alt="Diamond 1" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Diamond 1</small></span></div><p>Çok kibar, çok iyi. Eline emeğine sağlık, gönül rahatlığıyla alışveriş yapabilirsiniz. Hızlıca bitiriyor, teşekkür ederim.</p><footer><b>Ebubekir T.</b><small>Gamesatış Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/platinum-1.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/15/largeicon.png" width="52" height="52" alt="Platinum 1" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Platinum 1</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/platinum-3.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/17/largeicon.png" width="52" height="52" alt="Platinum 3" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Platinum 3</small></span></div><p>4 saat içinde Plat 1'den Plat 3'e boost yaptı. Gerçekten çok iyi, neredeyse her maç MVP oldu. Gerçekten tavsiye ediyorum.</p><footer><b>Durmuş A.</b><small>Gamesatış Yorumu</small></footer></article>
+   <article class="rc rv"><span class="stars" aria-label="5 yıldız">★★★★★</span><div class="rk"><span class="bd"><img src="logos/ranks/gold-3.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/14/largeicon.png" width="52" height="52" alt="Gold 3" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Gold 3</small></span><span class="ar" aria-hidden="true">&#10140;</span><span class="bd"><img src="logos/ranks/platinum-2.png" data-fb="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/16/largeicon.png" width="52" height="52" alt="Platinum 2" loading="lazy" referrerpolicy="no-referrer" onerror="rf(this)"><small>Platinum 2</small></span></div><p>Aşırı samimi birisi. Duo paketi aldım, tek başına tüm takımı sırtlayıp götürebiliyor. 4 el üst üste bela attı.</p><footer><b>Eren Y.</b><small>Gamesatış Yorumu</small></footer></article>
   </div>
  </div>
 </section>
@@ -295,15 +311,39 @@ footer a:hover{color:var(--y)}
  <div class="wrap">
   <h2 class="rv">Hedef rankını bize yaz.</h2>
   <p class="rv">Mesajına kısa sürede dönüş yapıyoruz.</p>
-  <a class="btn rv" href="https://wa.me/905550080736" target="_blank" rel="noopener">+90 555 008 07 36</a>
+  <a class="btn rv" href="https://wa.me/905550080736" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
  </div>
 </section>
 </main>
 
-<footer>
+<footer class="ft">
  <div class="wrap">
-  <span>© 2026 FznBoosting</span>
-  <a href="https://www.instagram.com/fznboosting/" target="_blank" rel="noopener">Instagram: @fznboosting</a>
+  <div class="ftgrid">
+   <div class="ftbrand">
+    <a href="#top" class="logo">FZN<b>BOOSTING</b></a>
+    <p>Valorant elo boost, duo boost ve kişisel koçluk hizmetleri.</p>
+   </div>
+   <div class="col">
+    <h4>Hizmetler</h4>
+    <a href="#hizmetler">Elo Boost</a>
+    <a href="#hizmetler">Duo Boost</a>
+    <a href="#hizmetler">Kişisel Koçluk</a>
+   </div>
+   <div class="col">
+    <h4>Sosyal</h4>
+    <a href="https://www.instagram.com/fznboosting/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@fznboosting?_r=1&amp;_t=ZS-9BwET0xk9p8" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://wa.me/905550080736" target="_blank" rel="noopener">WhatsApp</a>
+   </div>
+  </div>
+  
+  <div class="ftrow">
+   <span>© 2026 FznBoosting - Tüm hakları saklıdır.</span>
+   <div class="ftc"><span>İletişim</span><a href="https://wa.me/905550080736" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+90 555 008 07 36</a></div>
+  </div>
+  <div class="hmwrap">
+   <a class="hm" href="https://hostmedya.com.tr" target="_blank" rel="noopener" aria-label="Host Medya web tasarım"><img src="logos/hostmedya.png" alt="Host Medya web tasarım"></a>
+  </div>
  </div>
 </footer>
 
@@ -313,6 +353,7 @@ footer a:hover{color:var(--y)}
 </a>
 
 <script>
+function rf(i){if(i.dataset.fb){var f=i.dataset.fb;i.removeAttribute("data-fb");i.src=f;return}var L=!!i.closest(".ladder"),z=L?56:52,a=(i.alt||"").split(" "),C={Iron:"#8a8a8a",Bronze:"#b9763f",Silver:"#c9d0d8",Gold:"#FFD60A",Platinum:"#3fc1d1",Diamond:"#b86cff",Ascendant:"#3ddc84",Immortal:"#e0405a",Radiant:"#ffe27a"},c=C[a[0]]||"#999",t=+a[1]||1,p="";for(var k=0;k<t;k++)p+='<polyline points="14,'+(21+k*5)+' 22,'+(16+k*5)+' 30,'+(21+k*5)+'"/>';var d=document.createElement("span");d.innerHTML='<svg viewBox="0 0 44 44" width="'+z+'" height="'+z+'"><polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(0,'+((3-t)*2.5-2)+')" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+p+'</g></svg>';i.replaceWith(d.firstChild)}
 function lf(i){if(/\.svg$/.test(i.src)){i.src=i.src.replace(/\.svg$/,".png")}else{i.parentNode.classList.add("nf");i.remove()}}
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
